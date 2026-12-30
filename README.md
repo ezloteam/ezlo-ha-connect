@@ -1,6 +1,6 @@
-# Ezlo Connect
+# Ezlo HA Connect
 
-A Home Assistant app repository with one app, **Ezlo Connect**. It installs
+A Home Assistant app repository with one app, **Ezlo HA Connect**. It installs
 Ezlo's [QuicHarc](https://github.com/ezloteam/homeassistant-quicharc)
 integration, so the Ezlo apps can set up Ezlo remote access on a Home Assistant
 without anyone copying files by hand.
@@ -16,7 +16,7 @@ So the Ezlo app, signed in as a Home Assistant administrator, asks Supervisor to
 
 1. add this repository to its app store, as
    `https://github.com/ezloteam/ezlo-ha-connect`;
-2. install Ezlo Connect (Supervisor builds it on the Home Assistant machine,
+2. install Ezlo HA Connect (Supervisor builds it on the Home Assistant machine,
    downloading the pinned QuicHarc release and checking it);
 3. start it: it copies QuicHarc into `custom_components`, prints
    `EZLO_CONNECT_RESULT {json}` as its last log line, and stops.
@@ -24,16 +24,19 @@ So the Ezlo app, signed in as a Home Assistant administrator, asks Supervisor to
 The Ezlo app reads that line, restarts Home Assistant to load QuicHarc, then
 runs QuicHarc's own setup with the user's Ezlo account over Home Assistant's API.
 
+The line's marker keeps the app's first name, `EZLO_CONNECT_RESULT`: the Ezlo
+apps look for exactly that.
+
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `repository.yaml` | Makes this a Supervisor app repository ("Ezlo"). |
-| `ezlo_connect/config.yaml` | The app's manifest: version (the QuicHarc version it installs), architectures, `startup: once`, and its only permission, the config folder. |
-| `ezlo_connect/Dockerfile` | Built by Supervisor: Alpine pinned by digest, plus the pinned QuicHarc release from GitHub, checked against `SHA256SUMS`. |
-| `ezlo_connect/SHA256SUMS` | The checksum of every file in that QuicHarc release's `custom_components/quicharc`. |
-| `ezlo_connect/install.sh` | What the app does when it runs: copy, check, swap in with a rename (keeping the previous QuicHarc), report. |
-| `ezlo_connect/DOCS.md`, `CHANGELOG.md` | Shown in Home Assistant on the app's Documentation and Changelog tabs. |
+| `ezlo_ha_connect/config.yaml` | The app's manifest: version (the QuicHarc version it installs), architectures, `startup: once`, and its only permission, the config folder. |
+| `ezlo_ha_connect/Dockerfile` | Built by Supervisor: Alpine pinned by digest, plus the pinned QuicHarc release from GitHub, checked against `SHA256SUMS`. |
+| `ezlo_ha_connect/SHA256SUMS` | The checksum of every file in that QuicHarc release's `custom_components/quicharc`. |
+| `ezlo_ha_connect/install.sh` | What the app does when it runs: copy, check, swap in with a rename (keeping the previous QuicHarc), report. |
+| `ezlo_ha_connect/DOCS.md`, `CHANGELOG.md` | Shown in Home Assistant on the app's Documentation and Changelog tabs. |
 | `scripts/pin-quicharc.sh` | Pins a QuicHarc release: version and checksums. |
 | `scripts/serve-local.sh` | Serves this working tree to a test Home Assistant, to try a change before pushing it. |
 | `tests/` | `install.sh`'s outcomes in Alpine, and the build for both architectures. |
@@ -55,7 +58,7 @@ Requirements: Home Assistant OS or Supervised, on aarch64 or amd64.
   access to a few people, protect `main` with required reviews, and require
   two-factor sign-in.
 - **It stays on the Home Assistant.** The Ezlo app leaves this repository in
-  the app store and Ezlo Connect installed. A new version shows as an update
+  the app store and Ezlo HA Connect installed. A new version shows as an update
   there; it runs only when someone updates and starts it (`boot: manual`), as
   the Ezlo app does when it sets up remote access again.
 - **Never rename, delete or transfer the repository without a plan.** Home
@@ -69,8 +72,8 @@ scripts/pin-quicharc.sh 0.2.44   # downloads v0.2.44 from GitHub, writes SHA256S
 tests/run.sh                     # install tests, then builds for amd64 and arm64
 ```
 
-Add the release to `ezlo_connect/CHANGELOG.md`, then commit. Home Assistants
-that have Ezlo Connect see the new version as an update.
+Add the release to `ezlo_ha_connect/CHANGELOG.md`, then commit. Home Assistants
+that have Ezlo HA Connect see the new version as an update.
 
 ## Testing
 

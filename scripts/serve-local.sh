@@ -21,7 +21,7 @@ mkdir "$BASE/ezlo-ha-connect"
 cd "$BASE/ezlo-ha-connect"
 git init -q -b main
 git add -A
-git -c user.name="Ezlo Connect test" -c user.email="test@localhost" commit -qm "Snapshot for testing"
+git -c user.name="Ezlo HA Connect test" -c user.email="test@localhost" commit -qm "Snapshot for testing"
 
 ADDRESS=$(ipconfig getifaddr en0 || ipconfig getifaddr en1)
 echo "Supervisor repository: git://$ADDRESS/ezlo-ha-connect"

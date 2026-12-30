@@ -7,6 +7,6 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 docker run --rm -v "$ROOT:/repo:ro" alpine:3.22 sh /repo/tests/install_test.sh
 
 for platform in linux/amd64 linux/arm64; do
-    docker build -q --platform "$platform" "$ROOT/ezlo_connect" > /dev/null
-    echo "ok   builds for $platform with QuicHarc $(sed -n 's/^version: "\(.*\)"/\1/p' "$ROOT/ezlo_connect/config.yaml")"
+    docker build -q --platform "$platform" "$ROOT/ezlo_ha_connect" > /dev/null
+    echo "ok   builds for $platform with QuicHarc $(sed -n 's/^version: "\(.*\)"/\1/p' "$ROOT/ezlo_ha_connect/config.yaml")"
 done

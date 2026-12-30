@@ -1,6 +1,6 @@
 # Changelog
 
-Ezlo Connect's version is the QuicHarc version it installs.
+Ezlo HA Connect's version is the QuicHarc version it installs.
 
 ## 0.2.43
 

@@ -7,7 +7,7 @@
 # its checksums) and a fake Home Assistant config folder, and checks the result
 # line the Ezlo app reads and what ends up in custom_components.
 set -u
-INSTALL=${INSTALL:-/repo/ezlo_connect/install.sh}
+INSTALL=${INSTALL:-/repo/ezlo_ha_connect/install.sh}
 ROOT=$(mktemp -d)
 FAILED=0
 
@@ -43,7 +43,7 @@ app "$ROOT/v1" 1.0.0
 OUT=$(run "$ROOT/v1" "$CONFIG")
 check "a first install says installed" [ "$OUT" = "$(result installed 1.0.0 '')" ]
 check "QuicHarc is in custom_components" has "$QUICHARC/manifest.json" 1.0.0
-check "no half copy is left behind" [ ! -e "$CONFIG/.ezlo-connect/staging" ]
+check "no half copy is left behind" [ ! -e "$CONFIG/.ezlo-ha-connect/staging" ]
 
 OUT=$(run "$ROOT/v1" "$CONFIG")
 check "the same version again is unchanged" [ "$OUT" = "$(result unchanged 1.0.0 1.0.0)" ]
@@ -51,7 +51,7 @@ check "the same version again is unchanged" [ "$OUT" = "$(result unchanged 1.0.0
 app "$ROOT/v2" 1.1.0
 OUT=$(run "$ROOT/v2" "$CONFIG")
 check "a new version updates" [ "$OUT" = "$(result updated 1.1.0 1.0.0)" ]
-check "the one it replaced is kept" has "$CONFIG/.ezlo-connect/previous/manifest.json" 1.0.0
+check "the one it replaced is kept" has "$CONFIG/.ezlo-ha-connect/previous/manifest.json" 1.0.0
 
 echo "# changed" >> "$QUICHARC/__init__.py"
 OUT=$(run "$ROOT/v2" "$CONFIG")

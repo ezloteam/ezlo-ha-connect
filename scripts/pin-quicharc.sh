@@ -1,17 +1,17 @@
 #!/bin/sh
-# Pins the QuicHarc release Ezlo Connect installs. Downloads that release from
+# Pins the QuicHarc release Ezlo HA Connect installs. Downloads that release from
 # Ezlo's public QuicHarc repository (the same file the app's build downloads),
 # writes the checksums of its custom_components/quicharc into SHA256SUMS, and
 # sets the version in the Dockerfile and config.yaml.
 #
 #   scripts/pin-quicharc.sh 0.2.43
 #
-# Then add the release to ezlo_connect/CHANGELOG.md, run tests/run.sh, and commit.
+# Then add the release to ezlo_ha_connect/CHANGELOG.md, run tests/run.sh, and commit.
 set -eu
 
 VERSION=${1:?"usage: scripts/pin-quicharc.sh <QuicHarc version, e.g. 0.2.43>"}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-APP="$ROOT/ezlo_connect"
+APP="$ROOT/ezlo_ha_connect"
 SOURCE=https://github.com/ezloteam/homeassistant-quicharc/archive/refs/tags
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT

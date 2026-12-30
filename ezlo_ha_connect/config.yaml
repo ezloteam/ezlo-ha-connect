@@ -1,16 +1,16 @@
-# Ezlo Connect: a Home Assistant app (Supervisor add-on) that puts the
+# Ezlo HA Connect: a Home Assistant app (Supervisor add-on) that puts the
 # QuicHarc integration into custom_components and stops. The Ezlo app on the
 # phone installs and starts it, then restarts Home Assistant to load it.
 #
 # Privileges are kept to the one thing the phone can't do itself: write into
 # Home Assistant's config folder. No Supervisor or Home Assistant API access,
 # no ports, no host network.
-name: Ezlo Connect
+name: Ezlo HA Connect
 description: Installs the QuicHarc integration for Ezlo remote access.
 url: https://ezlo.com
 # The QuicHarc version it installs; scripts/pin-quicharc.sh sets it.
 version: "0.2.43"
-slug: ezlo_connect
+slug: ezlo_ha_connect
 arch:
   - aarch64
   - amd64

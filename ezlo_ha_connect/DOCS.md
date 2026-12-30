@@ -1,6 +1,6 @@
-# Ezlo Connect
+# Ezlo HA Connect
 
-Ezlo Connect puts Ezlo's [QuicHarc](https://github.com/ezloteam/homeassistant-quicharc)
+Ezlo HA Connect puts Ezlo's [QuicHarc](https://github.com/ezloteam/homeassistant-quicharc)
 integration into Home Assistant, for Ezlo remote access. The Ezlo app installs
 and runs it for you while it sets up remote access; you don't need to start it
 yourself.
@@ -12,7 +12,7 @@ When it starts, it:
 1. copies the QuicHarc release it was built with into
    `/config/custom_components/quicharc`, checking every file against the
    release's checksums;
-2. keeps the QuicHarc it replaces, if any, in `/config/.ezlo-connect/previous`;
+2. keeps the QuicHarc it replaces, if any, in `/config/.ezlo-ha-connect/previous`;
 3. stops.
 
 Home Assistant loads QuicHarc at its next restart, and the Ezlo app then sets
@@ -28,6 +28,6 @@ is downloaded and checked when the app is built.
 
 ## Removing it
 
-Once QuicHarc is set up, you can uninstall Ezlo Connect; QuicHarc stays. To
+Once QuicHarc is set up, you can uninstall Ezlo HA Connect; QuicHarc stays. To
 remove QuicHarc itself, delete its integration in Settings → Devices & services
 and then the `custom_components/quicharc` folder.
